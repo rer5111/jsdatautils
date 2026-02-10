@@ -24,7 +24,7 @@ function getAverageAge(users){
     return total / users.length
 }
 function groupUsersByCity(users, city){
-    return users.filter(user => user.city == city)
+    return {[city]: users.filter(user => user.city == city)};
 }
 
 const users = [
@@ -45,4 +45,4 @@ id = prompt("Введите индекс пользователя.")
 console.log("Пользователь под индексом ", id, ": ", findUserByID(users, id))
 console.log("Статистика о пользователях: ", getUserStatistics(users))
 console.log("Средний возраст: ", getAverageAge(users))
-console.log("Пользователи, живущие в москве: ", groupUsersByCity(users, "Moscow"))
+console.log(groupUsersByCity(users, "Moscow"))
